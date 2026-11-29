@@ -1,0 +1,41 @@
+# Builds WidgetVerse on GitHub's Windows servers and publishes the EXEs as a GitHub Release.
+name: Build WidgetVerse EXE
+
+on:
+  push:
+    branches: [rainmetre, main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build installer + portable EXE
+        run: npx electron-builder --win nsis portable --x64 --publish never
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: widgetverse-v1.0.${{ github.run_number }}
+          name: WidgetVerse 1.0.${{ github.run_number }}
+          body: |
+            **WidgetVerse – Projectverse Desktop Widget Studio** for Windows 10/11 (x64).
+
+            - `WidgetVerse-Portable-*.exe` – no install, just run it.
+            - `WidgetVerse-Setup-*.exe` – installer with Start menu & desktop shortcuts.
+
+            The app isn't code-signed, so SmartScreen may warn on first run: choose *More info → Run anyway*.
+          files: |
+            dist/*.exe
