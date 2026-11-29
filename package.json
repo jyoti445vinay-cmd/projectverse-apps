@@ -1,0 +1,64 @@
+{
+  "name": "widgetverse",
+  "productName": "WidgetVerse",
+  "version": "1.0.0",
+  "description": "WidgetVerse \u2013 Projectverse Desktop Widget Studio. Create, customize and float widgets on your Windows desktop.",
+  "main": "src/main/main.js",
+  "author": "Projectverse",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win nsis portable --x64",
+    "dist:dir": "electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "systeminformation": "^5.33.28"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.projectverse.widgetverse",
+    "productName": "WidgetVerse",
+    "copyright": "Copyright \u00a9 2026 Projectverse",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "build/tray.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WidgetVerse",
+      "artifactName": "WidgetVerse-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "WidgetVerse-Portable-${version}.exe"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum",
+    "asar": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jyoti445vinay-cmd/projectverse-apps.git"
+  }
+}
